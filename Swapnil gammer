@@ -1,0 +1,41 @@
+Create a complete, huge, fully playable 3D open-world action adventure game in ONE single HTML file. Use only HTML, CSS, and JavaScript with Three.js from CDN. No external images, no external files, everything must work offline in one file.
+
+GAME NAME: Swapnil City - Open World
+
+MAIN FEATURES I WANT:
+1. Big 3D city with roads, buildings, houses, shops, trees, street lights, traffic signals, park, river, bridge, mountains
+2. Player character that can walk, run, jump, swim
+3. Controls for PC: WASD to move, Shift to run, Space to jump, mouse to rotate camera
+4. Controls for Mobile: Virtual joystick on left, Jump button, Run button, Camera drag on screen. Game must be fully mobile friendly
+5. Cars in city: Player can enter any car with F button / Enter Car button, drive car, exit car. Car controls, speed meter, horn sound
+6. Traffic cars moving automatically on roads, people walking on footpath
+7. Day and Night cycle automatically changing, sun, moon, stars, building lights at night
+8. Weather system: Sunny, Rain, Fog changing every few minutes
+9. Missions system: 20 missions like go to location, deliver package, race with car, collect coins, save person. Show mission on screen and marker on map
+10. Mini map on top corner showing player, cars, mission location
+11. Money, Coins, Health, Energy system. Collect coins to earn money
+12. Shop system: Buy new cars, bikes, clothes, health using coins
+13. 10 different vehicles: Car, Bike, Police Car, Ambulance, Truck, Bus, Auto Rickshaw, Cycle, Helicopter, Boat
+14. Police system: If player hits people or breaks traffic, police will chase player. Wanted stars system like GTA
+15. Sound effects using Web Audio API: Jump, Coin, Car engine, Horn, Rain, Mission complete. No external sound files
+16. Start screen with game name, Play button, How to Play button, Settings button
+17. Pause menu, Game Over screen, Restart button
+18. Beautiful graphics, shadows, fog, sky color changing, smooth animations
+19. Player customization: Change shirt color, pant color, cap
+20. Save game in localStorage: Money, missions completed, player position save automatically
+21. Levels and XP system, player level up
+22. Chat messages / notifications on screen when mission complete
+23. Different areas: City, Village, Beach, Forest, Airport
+24. Animals: Dogs, cows walking
+25. Weapons not needed, keep game family friendly, no blood, no killing
+
+TECHNICAL RULES:
+- Give me ONLY one complete HTML file code, nothing else
+- Code must be very long, complete, and working, do not give half code
+- Do not use placeholder, do not write "add your code here"
+- Make code clean with comments
+- Game should not lag on mobile, optimize performance
+- Full screen game, responsive design
+- Add loading screen
+
+Make the game look like a real profess
