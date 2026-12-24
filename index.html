@@ -1,0 +1,174 @@
+import streamlit as st
+import random
+import time
+
+# Page Settings
+st.set_page_config(page_title="Number Guessing Game", page_icon="🎮", layout="centered")
+
+# Custom CSS for Graphics
+st.markdown("""
+<style>
+    .main-title {
+        text-align: center;
+        font-size: 50px;
+        font-weight: bold;
+        color: #FF4B4B;
+    }
+    .sub-title {
+        text-align: center;
+        font-size: 20px;
+        color: #555;
+    }
+    .footer {
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #FF1493;
+        margin-top: 50px;
+        padding: 15px;
+        background-color: #FFF0F5;
+        border-radius: 10px;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown('<p class="main-title">🎮 Number Guessing Game 🎯</p>', unsafe_allow_html=True)
+st.markdown('<p class="sub-title">Guess the secret number and win the game!</p>', unsafe_allow_html=True)
+st.write("---")
+
+# Levels
+levels = {
+    "🟢 Easy (1-50)": (50, 10),
+    "🟡 Medium (1-100)": (100, 8),
+    "🟠 Hard (1-200)": (200, 7),
+    "🔴 Expert (1-500)": (500, 6)
+}
+
+# Sidebar
+st.sidebar.title("⚙️ Game Settings")
+level_name = st.sidebar.selectbox("Select Level", list(levels.keys()))
+max_number, max_attempts = levels[level_name]
+
+st.sidebar.write(f"**Range:** 1 to {max_number}")
+st.sidebar.write(f"**Total Attempts:** {max_attempts}")
+
+if st.sidebar.button("🔄 Start New Game"):
+    st.session_state.clear()
+    st.rerun()
+
+# Initialize Game
+if "secret_number" not in st.session_state or st.session_state.get("level") != level_name:
+    st.session_state.secret_number = random.randint(1, max_number)
+    st.session_state.attempts = 0
+    st.session_state.level = level_name
+    st.session_state.game_over = False
+    st.session_state.history = []
+    st.session_state.start_time = time.time()
+    st.session_state.score = 0
+
+secret = st.session_state.secret_number
+attempts_left = max_attempts - st.session_state.attempts
+
+# Game Info
+col1, col2, col3 = st.columns(3)
+col1.metric("🎯 Level", level_name.split()[1])
+col2.metric("❤️ Attempts Left", attempts_left)
+col3.metric("⭐ Score", st.session_state.score)
+
+# Progress Bar
+progress = st.session_state.attempts / max_attempts
+st.progress(progress)
+st.write(f"Attempts Used: {st.session_state.attempts} / {max_attempts}")
+
+st.write("---")
+
+# Game Play
+if not st.session_state.game_over:
+    guess = st.number_input(f"Enter your guess (1 - {max_number})", min_value=1, max_value=max_number, step=1)
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        if st.button("🚀 Guess Number", use_container_width=True):
+            st.session_state.attempts += 1
+            st.session_state.history.append(guess)
+            difference = abs(secret - guess)
+            
+            if guess == secret:
+                st.session_state.game_over = True
+                time_taken = int(time.time() - st.session_state.start_time)
+                st.session_state.score = (attempts_left * 100) + (max_number - time_taken)
+                st.balloons()
+                st.snow()
+                st.success(f"🎉 Congratulations! You guessed it right!")
+                st.success(f"🏆 Secret Number was {secret}")
+                st.info(f"⏱️ Time Taken: {time_taken} seconds | ⭐ Final Score: {st.session_state.score}")
+                
+                if st.session_state.attempts == 1:
+                    st.write("### 👑 LEGENDARY! First Try Win!")
+                elif st.session_state.attempts <= 3:
+                    st.write("### 🔥 Amazing! You are a Pro!")
+                else:
+                    st.write("### 👍 Good Job! You Won!")
+                    
+            elif st.session_state.attempts >= max_attempts:
+                st.session_state.game_over = True
+                st.error(f"😢 Game Over! You lost!")
+                st.error(f"🔢 Secret Number was {secret}")
+                
+            elif guess < secret:
+                if difference <= 5:
+                    st.warning("🔥 Very Hot! Go a little HIGHER ⬆️")
+                elif difference <= 15:
+                    st.info("♨️ Hot! Go HIGHER ⬆️")
+                else:
+                    st.info("❄️ Too Low! Go much HIGHER ⬆️⬆️")
+            else:
+                if difference <= 5:
+                    st.warning("🔥 Very Hot! Go a little LOWER ⬇️")
+                elif difference <= 15:
+                    st.info("♨️ Hot! Go LOWER ⬇️")
+                else:
+                    st.info("❄️ Too High! Go much LOWER ⬇️⬇️")
+            
+            st.rerun()
+
+    with col2:
+        if st.button("💡 Get Hint", use_container_width=True):
+            if secret % 2 == 0:
+                st.info("💡 Hint: The number is EVEN")
+            else:
+                st.info("💡 Hint: The number is ODD")
+            
+            if secret % 5 == 0:
+                st.info("💡 Hint: The number is divisible by 5")
+
+else:
+    if st.button("▶️ Play Again", use_container_width=True):
+        st.session_state.clear()
+        st.rerun()
+
+# History
+if st.session_state.history:
+    st.write("---")
+    st.subheader("📜 Your Guesses History")
+    st.write(st.session_state.history)
+
+# How to Play
+with st.expander("📖 How To Play?"):
+    st.write("""
+    1. Select a level from the sidebar
+    2. Guess a number in the given range
+    3. 🔥 Very Hot = You are very close
+    4. ❄️ Cold = You are far away
+    5. Use Hint button if you are stuck
+    6. Win in less attempts to get more score!
+    """)
+
+# Footer - Your Name
+st.markdown("""
+<div class="footer">
+    ❤️ Made with Love by Swapnil Patil ❤️<br>
+    🏫 From DR High School, Nandurbar 🏫
+</div>
+""", unsafe_allow_html=True)
